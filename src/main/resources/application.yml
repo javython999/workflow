@@ -1,0 +1,22 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: financial-cdc-consumer
+
+  docker:
+    compose:
+      enabled: true
+      lifecycle-management: start-only
+
+temporal:
+  connection:
+    target: localhost:7233
+  namespace: default
+
+app:
+  kafka:
+    topics:
+      customers: financial.finance_app.customers
+      accounts: financial.finance_app.accounts
+      transactions: financial.finance_app.transactions
